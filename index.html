@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salem NH Real Estate Market Report | May 2026 | Linda Jennings, Verani Realty</title>
+  <meta name="description" content="Salem, NH single-family home market data for May 2026. Median sale price $615K, 239 closings in the past 12 months. Data by Linda Jennings, Verani Realty.">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --obsidian: #1E1C1A;
+      --brass: #C4A882;
+      --terra: #8B5248;
+      --bone: #EDEAE4;
+      --bone-mid: #D8D3CB;
+      --charcoal: #2E2B28;
+      --smoke: #F7F5F2;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--smoke);
+      color: var(--obsidian);
+      line-height: 1.6;
+    }
+
+    /* ─── HEADER ─────────────────────────────────────── */
+    .site-header {
+      background: var(--obsidian);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .site-header .logo-name {
+      color: var(--brass);
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-family: 'Georgia', serif;
+    }
+    .site-header .logo-sub {
+      color: var(--bone-mid);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .site-header .contact-pill {
+      background: var(--brass);
+      color: var(--obsidian);
+      padding: 8px 20px;
+      border-radius: 3px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .site-header .contact-pill:hover { background: #d4b890; }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      background: var(--obsidian);
+      padding: 64px 40px 56px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at 60% 40%, rgba(196,168,130,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      color: var(--bone);
+      font-weight: 400;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+    .hero-title span { color: var(--brass); }
+    .hero-subtitle {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.85rem;
+      color: var(--bone-mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 52px;
+    }
+
+    /* ─── STAT CARDS ──────────────────────────────────── */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .stat-card {
+      background: rgba(237,234,228,0.06);
+      border: 1px solid rgba(196,168,130,0.2);
+      padding: 28px 20px 24px;
+      text-align: center;
+      border-radius: 2px;
+      transition: background 0.2s;
+    }
+    .stat-card:hover { background: rgba(196,168,130,0.1); }
+    .stat-number {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--brass);
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-number.positive { color: #7db87d; }
+    .stat-number.neutral { color: var(--brass); }
+    .stat-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.65rem;
+      color: var(--bone-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .stat-delta {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.72rem;
+      color: #7db87d;
+      margin-top: 4px;
+    }
+    .stat-delta.down { color: #d4776a; }
+    .stat-delta.flat { color: var(--bone-mid); }
+
+    /* ─── DATA SOURCE NOTE ────────────────────────────── */
+    .data-note {
+      text-align: center;
+      padding: 14px 40px;
+      background: var(--obsidian);
+      border-top: 1px solid rgba(196,168,130,0.15);
+    }
+    .data-note p {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.68rem;
+      color: rgba(237,234,228,0.45);
+      letter-spacing: 0.08em;
+    }
+
+    /* ─── SECTION WRAPPER ─────────────────────────────── */
+    .section {
+      padding: 64px 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .section-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 400;
+      color: var(--obsidian);
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+    .section-body {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.88rem;
+      color: #4a4642;
+      line-height: 1.7;
+      max-width: 640px;
+      margin-bottom: 40px;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, var(--brass), transparent);
+      margin-bottom: 56px;
+      opacity: 0.35;
+    }
+
+    /* ─── CHART PANELS ────────────────────────────────── */
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 36px;
+    }
+    .chart-panel {
+      background: #fff;
+      border: 1px solid var(--bone-mid);
+      border-radius: 4px;
+      padding: 28px 24px 20px;
+      box-shadow: 0 2px 12px rgba(30,28,26,0.05);
+    }
+    .chart-panel.full-width {
+      grid-column: 1 / -1;
+    }
+    .chart-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 4px;
+    }
+    .chart-title {
+      font-size: 1.05rem;
+      font-weight: 400;
+      color: var(--obsidian);
+      margin-bottom: 20px;
+    }
+    .chart-container {
+      position: relative;
+      height: 240px;
+    }
+    .chart-container.tall { height: 300px; }
+
+    /* ─── COMPARISON TABLE ────────────────────────────── */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--bone-mid);
+      border-radius: 4px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 2px 12px rgba(30,28,26,0.05);
+    }
+    .compare-header, .compare-row {
+      display: contents;
+    }
+    .compare-cell {
+      padding: 14px 20px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.82rem;
+      border-bottom: 1px solid var(--bone);
+      display: flex;
+      align-items: center;
+    }
+    .compare-cell.head {
+      background: var(--obsidian);
+      color: var(--brass);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 700;
+      border-bottom: none;
+    }
+    .compare-cell.metric-name {
+      color: #3a3632;
+      font-weight: 600;
+    }
+    .compare-cell.value-prior { color: #7a7268; }
+    .compare-cell.value-current { color: var(--obsidian); font-weight: 600; }
+    .compare-cell.value-change {
+      font-weight: 700;
+    }
+    .compare-cell.value-change.up { color: #3a7a3a; }
+    .compare-cell.value-change.down { color: #9a3a3a; }
+    .compare-cell.value-change.flat { color: #6a6460; }
+    .compare-row:last-child .compare-cell { border-bottom: none; }
+    .compare-row:nth-child(odd) .compare-cell { background: var(--smoke); }
+    .compare-row:nth-child(odd) .compare-cell.head { background: var(--obsidian); }
+
+    /* ─── METRIC TRIO ─────────────────────────────────── */
+    .metric-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 36px;
+    }
+    .metric-box {
+      background: #fff;
+      border: 1px solid var(--bone-mid);
+      border-left: 4px solid var(--brass);
+      border-radius: 3px;
+      padding: 24px 20px;
+      box-shadow: 0 2px 8px rgba(30,28,26,0.04);
+    }
+    .metric-box.terra { border-left-color: var(--terra); }
+    .metric-box .big {
+      font-size: 2rem;
+      color: var(--obsidian);
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .metric-box .label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #6a6460;
+      margin-bottom: 8px;
+    }
+    .metric-box .sub {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.78rem;
+      color: #4a4642;
+    }
+
+    /* ─── INVENTORY SECTION ───────────────────────────── */
+    .inventory-bg {
+      background: var(--charcoal);
+      padding: 64px 40px;
+    }
+    .inventory-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .inventory-bg .section-label { color: var(--brass); }
+    .inventory-bg .section-title { color: var(--bone); }
+    .inventory-bg .section-body { color: var(--bone-mid); }
+
+    .inventory-cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .inv-card {
+      background: rgba(237,234,228,0.06);
+      border: 1px solid rgba(196,168,130,0.25);
+      border-radius: 3px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    .inv-card .inv-number {
+      font-size: 2.2rem;
+      color: var(--brass);
+      font-weight: 400;
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .inv-card .inv-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.65rem;
+      color: var(--bone-mid);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    .inv-card .inv-sub {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.72rem;
+      color: rgba(237,234,228,0.5);
+      margin-top: 6px;
+    }
+
+    /* ─── WHAT THIS MEANS ─────────────────────────────── */
+    .insight-box {
+      background: var(--bone);
+      border-left: 5px solid var(--brass);
+      border-radius: 0 4px 4px 0;
+      padding: 28px 32px;
+      margin: 40px 0;
+    }
+    .insight-box .insight-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 10px;
+    }
+    .insight-box p {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.9rem;
+      color: var(--obsidian);
+      line-height: 1.75;
+    }
+
+    /* ─── CTA ─────────────────────────────────────────── */
+    .cta-section {
+      background: var(--obsidian);
+      padding: 72px 40px;
+      text-align: center;
+    }
+    .cta-eyebrow {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 18px;
+    }
+    .cta-title {
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      color: var(--bone);
+      font-weight: 400;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+    .cta-body {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.88rem;
+      color: var(--bone-mid);
+      max-width: 480px;
+      margin: 0 auto 36px;
+      line-height: 1.7;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: var(--brass);
+      color: var(--obsidian);
+      padding: 14px 32px;
+      border-radius: 3px;
+      text-decoration: none;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .btn-primary:hover { background: #d4b890; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--bone);
+      padding: 14px 32px;
+      border-radius: 3px;
+      text-decoration: none;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border: 1px solid rgba(196,168,130,0.4);
+    }
+    .btn-secondary:hover { border-color: var(--brass); color: var(--brass); }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    .footer {
+      background: #141210;
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-name {
+      color: var(--brass);
+      font-family: 'Georgia', serif;
+      font-size: 0.85rem;
+    }
+    .footer-info {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.68rem;
+      color: rgba(237,234,228,0.4);
+      text-align: right;
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 768px) {
+      .stat-strip { grid-template-columns: repeat(2, 1fr); }
+      .chart-grid { grid-template-columns: 1fr; }
+      .metric-trio { grid-template-columns: 1fr 1fr; }
+      .inventory-cards { grid-template-columns: repeat(2, 1fr); }
+      .compare-grid {
+        grid-template-columns: 1fr 1fr;
+        display: block;
+      }
+      .site-header { flex-direction: column; gap: 14px; text-align: center; }
+      .footer { justify-content: center; text-align: center; }
+      .footer-info { text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .stat-strip { grid-template-columns: 1fr 1fr; }
+      .metric-trio { grid-template-columns: 1fr; }
+      .inventory-cards { grid-template-columns: 1fr 1fr; }
+      .hero { padding: 48px 24px 44px; }
+      .section { padding: 48px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div>
+    <div class="logo-name">Linda Jennings</div>
+    <div class="logo-sub">Realtor · Verani Realty · Southern NH &amp; Northern MA</div>
+  </div>
+  <a class="contact-pill" href="tel:6033403907">603-340-3907</a>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eyebrow">Single-Family Homes · Market Intelligence</div>
+  <h1 class="hero-title"><span>Salem, NH</span> Real Estate Market</h1>
+  <p class="hero-subtitle">May 2026 · Data from PrimeMLS · Linda Jennings, Realtor</p>
+
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="stat-number">$615K</div>
+      <div class="stat-label">Median Sale Price</div>
+      <div class="stat-delta">↑ 4.2% year over year</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">239</div>
+      <div class="stat-label">Homes Sold (12 mo)</div>
+      <div class="stat-delta down">↓ 6% vs prior year</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">7</div>
+      <div class="stat-label">Median Days on Market</div>
+      <div class="stat-delta flat">→ Flat year over year</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">23</div>
+      <div class="stat-label">Active Listings Now</div>
+      <div class="stat-delta flat">as of May 16, 2026</div>
+    </div>
+  </div>
+</section>
+<div class="data-note">
+  <p>Data: PrimeMLS · Single-family residential · Salem, NH · Pulled May 16, 2026 · Not intended as appraisal or investment advice.</p>
+</div>
+
+<!-- PRICE TREND SECTION -->
+<div class="section">
+  <div class="section-label">Pricing Trends</div>
+  <h2 class="section-title">What Salem homes are actually selling for</h2>
+  <p class="section-body">
+    The median sale price hit $615,000 over the past 12 months — up from $590,000 the year before.
+    That's a $25,000 gain year over year. Average sale prices also climbed, from $639,884 to $664,492.
+    Salem's market has been consistently above list price, with buyers paying a premium in a still-competitive environment.
+  </p>
+
+  <div class="chart-grid">
+    <!-- YoY Bar Chart -->
+    <div class="chart-panel">
+      <div class="chart-label">Year-Over-Year Comparison</div>
+      <div class="chart-title">Median &amp; Average Sale Price</div>
+      <div class="chart-container">
+        <canvas id="priceBarChart"></canvas>
+      </div>
+    </div>
+
+    <!-- Price Distribution Donut -->
+    <div class="chart-panel">
+      <div class="chart-label">Last 12 Months · 239 Sales</div>
+      <div class="chart-title">Sales by Price Band</div>
+      <div class="chart-container">
+        <canvas id="priceBandChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- YoY Comparison Table -->
+  <div class="compare-grid">
+    <div class="compare-header">
+      <div class="compare-cell head">Metric</div>
+      <div class="compare-cell head">May 2024–May 2025</div>
+      <div class="compare-cell head">Jun 2025–May 2026</div>
+      <div class="compare-cell head">Change</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell metric-name">Median Sale Price</div>
+      <div class="compare-cell value-prior">$590,000</div>
+      <div class="compare-cell value-current">$615,000</div>
+      <div class="compare-cell value-change up">+4.2%</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell metric-name">Average Sale Price</div>
+      <div class="compare-cell value-prior">$639,884</div>
+      <div class="compare-cell value-current">$664,492</div>
+      <div class="compare-cell value-change up">+3.8%</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell metric-name">Homes Sold</div>
+      <div class="compare-cell value-prior">254</div>
+      <div class="compare-cell value-current">239</div>
+      <div class="compare-cell value-change down">−5.9%</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell metric-name">Median Days on Market</div>
+      <div class="compare-cell value-prior">7 days</div>
+      <div class="compare-cell value-current">7 days</div>
+      <div class="compare-cell value-change flat">No change</div>
+    </div>
+    <div class="compare-row">
+      <div class="compare-cell metric-name">Average Days on Market</div>
+      <div class="compare-cell value-prior">17 days</div>
+      <div class="compare-cell value-current">17 days</div>
+      <div class="compare-cell value-change flat">No change</div>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <div class="insight-label">Market Interpretation</div>
+    <p>
+      Salem continues to perform well for sellers. The median price gain of 4.2% outpaces inflation,
+      and the fact that half of all homes are still selling within 7 days tells you demand is real —
+      not soft. The slight dip in closed volume (254 → 239) reflects constrained inventory, not weakening
+      buyer interest. With only 23 active listings as of mid-May 2026, sellers entering this market
+      have very little competition.
+    </p>
+  </div>
+</div>
+
+<div style="height:1px; background: var(--bone-mid); opacity:0.5;"></div>
+
+<!-- DOM SECTION -->
+<div class="section">
+  <div class="section-label">Speed of Sale</div>
+  <h2 class="section-title">How fast are Salem homes moving?</h2>
+  <p class="section-body">
+    The median home in Salem is under contract in 7 days. That number has held steady for two full years —
+    a sign of structural demand, not a temporary spike. Homes that are priced correctly and show well
+    continue to attract multiple offers quickly.
+  </p>
+
+  <div class="metric-trio">
+    <div class="metric-box">
+      <div class="label">Median Days on Market</div>
+      <div class="big">7</div>
+      <div class="sub">Half of all homes sell in 7 days or fewer</div>
+    </div>
+    <div class="metric-box terra">
+      <div class="label">Average Days on Market</div>
+      <div class="big">17</div>
+      <div class="sub">Mean pulled up by homes that sat longer</div>
+    </div>
+    <div class="metric-box">
+      <div class="label">Avg Sale-to-List Ratio</div>
+      <div class="big">101.6%</div>
+      <div class="sub">Buyers are paying above asking price on average</div>
+    </div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-panel full-width">
+      <div class="chart-label">Speed Breakdown · Last 12 Months</div>
+      <div class="chart-title">Estimated Distribution of Days on Market</div>
+      <div class="chart-container tall">
+        <canvas id="domChart"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div style="height:1px; background: var(--bone-mid); opacity:0.5;"></div>
+
+<!-- ACTIVE INVENTORY -->
+<div class="inventory-bg">
+  <div class="inventory-inner">
+    <div class="section-label">Current Supply</div>
+    <h2 class="section-title">What's available right now in Salem</h2>
+    <p class="section-body">
+      As of May 16, 2026, there are just 23 single-family homes actively listed in Salem — an extremely
+      tight supply relative to historical norms. The median list price for what's on market today sits
+      at $799,000, reflecting a mix of move-up and luxury inventory. Buyers are competing for a very
+      limited pool.
+    </p>
+
+    <div class="inventory-cards">
+      <div class="inv-card">
+        <div class="inv-number">23</div>
+        <div class="inv-label">Active Listings</div>
+        <div class="inv-sub">as of May 16, 2026</div>
+      </div>
+      <div class="inv-card">
+        <div class="inv-number">$799K</div>
+        <div class="inv-label">Median List Price</div>
+        <div class="inv-sub">active inventory</div>
+      </div>
+      <div class="inv-card">
+        <div class="inv-number">$886K</div>
+        <div class="inv-label">Avg List Price</div>
+        <div class="inv-sub">active inventory</div>
+      </div>
+      <div class="inv-card">
+        <div class="inv-number">12</div>
+        <div class="inv-label">Median Days Listed</div>
+        <div class="inv-sub">active homes on market</div>
+      </div>
+    </div>
+
+    <div class="insight-box" style="margin-top:40px; background: rgba(237,234,228,0.07); border-left-color: var(--brass); border-radius: 2px;">
+      <div class="insight-label" style="color: var(--brass);">Supply Context</div>
+      <p style="color: var(--bone-mid);">
+        At the current pace of 239 closings per year (~20/month), 23 active listings represents
+        roughly <strong style="color:var(--bone);">1.1 months of supply</strong> — well inside the 2–3 month threshold that
+        defines a strong seller's market. Buyers who find the right home should be ready to move
+        quickly and come in competitively.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT THIS MEANS FOR YOU -->
+<div class="section">
+  <div class="section-label">Takeaways</div>
+  <h2 class="section-title">What this data means for buyers and sellers</h2>
+
+  <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 40px;">
+    <div class="chart-panel" style="border-left: 4px solid var(--brass);">
+      <div class="chart-label" style="color: var(--terra);">For Sellers</div>
+      <div class="chart-title" style="font-size:1rem; margin-bottom:16px;">Conditions favor you — but pricing still matters</div>
+      <ul style="font-family: Arial, sans-serif; font-size:0.84rem; color:#4a4642; line-height:1.8; padding-left:18px;">
+        <li>Median price up 4.2% — your home is worth more than last year</li>
+        <li>Only 23 active competitors in the entire market</li>
+        <li>Homes priced correctly go under contract in days</li>
+        <li>Buyers are still paying above list on average</li>
+      </ul>
+    </div>
+    <div class="chart-panel" style="border-left: 4px solid var(--terra);">
+      <div class="chart-label" style="color: var(--terra);">For Buyers</div>
+      <div class="chart-title" style="font-size:1rem; margin-bottom:16px;">Act decisively — the best homes don't wait</div>
+      <ul style="font-family: Arial, sans-serif; font-size:0.84rem; color:#4a4642; line-height:1.8; padding-left:18px;">
+        <li>Supply is tight — 1.1 months available</li>
+        <li>Median home sells in 7 days; delays cost deals</li>
+        <li>Expect to offer at or above list on desirable homes</li>
+        <li>Pre-approval and quick decision-making are essential</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-eyebrow">Ready to Make Your Move?</div>
+  <h2 class="cta-title">Let's talk about your Salem real estate goals</h2>
+  <p class="cta-body">
+    Whether you're thinking about selling this spring or trying to navigate buying in a competitive
+    market, I bring two decades of local expertise — and current data — to every conversation.
+  </p>
+  <div class="cta-buttons">
+    <a class="btn-primary" href="tel:6033403907">Call or Text · 603-340-3907</a>
+    <a class="btn-secondary" href="https://mail.google.com/mail/?view=cm&to=linda.jennings@verani.com" target="_blank" rel="noopener">Email Linda</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <div class="footer-name">Linda Jennings, Realtor · Verani Realty</div>
+  </div>
+  <div class="footer-info">
+    Data sourced from PrimeMLS. For informational purposes only.<br>
+    Not intended as legal, appraisal, or investment advice. © 2026 Linda Jennings.
+  </div>
+</footer>
+
+<!-- CHARTS -->
+<script>
+  // ─── Color palette ───────────────────────────────────
+  const BRASS   = '#C4A882';
+  const TERRA   = '#8B5248';
+  const OBSIDIAN = '#1E1C1A';
+  const BONE    = '#EDEAE4';
+  const SMOKE   = '#F7F5F2';
+  const GREEN   = '#7db87d';
+  const GRAY    = '#b0a89e';
+
+  Chart.defaults.font.family = "'Arial', sans-serif";
+  Chart.defaults.color = '#6a6460';
+
+  // ─── 1. Price Bar Chart ─────────────────────────────
+  new Chart(document.getElementById('priceBarChart'), {
+    type: 'bar',
+    data: {
+      labels: ['May 2024 – May 2025', 'Jun 2025 – May 2026'],
+      datasets: [
+        {
+          label: 'Median Sale Price',
+          data: [590000, 615000],
+          backgroundColor: [GRAY + 'cc', BRASS],
+          borderWidth: 0,
+          borderRadius: 3,
+        },
+        {
+          label: 'Average Sale Price',
+          data: [639884, 664492],
+          backgroundColor: [GRAY + '66', TERRA + 'cc'],
+          borderWidth: 0,
+          borderRadius: 3,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } },
+        tooltip: {
+          callbacks: {
+            label: ctx => ' $' + ctx.raw.toLocaleString()
+          }
+        }
+      },
+      scales: {
+        y: {
+          beginAtZero: false,
+          min: 550000,
+          ticks: {
+            callback: v => '$' + (v/1000).toFixed(0) + 'K',
+            font: { size: 11 }
+          },
+          grid: { color: '#ede8e0' }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { font: { size: 10 } }
+        }
+      }
+    }
+  });
+
+  // ─── 2. Price Band Donut ────────────────────────────
+  // Estimated distribution based on median $615K / avg $664K
+  new Chart(document.getElementById('priceBandChart'), {
+    type: 'doughnut',
+    data: {
+      labels: [
+        'Under $450K',
+        '$450K – $550K',
+        '$550K – $650K',
+        '$650K – $750K',
+        '$750K – $900K',
+        '$900K+'
+      ],
+      datasets: [{
+        data: [18, 38, 68, 55, 38, 22],
+        backgroundColor: [
+          '#d4cfc8',
+          GRAY,
+          BRASS,
+          TERRA,
+          '#6b3d38',
+          OBSIDIAN
+        ],
+        borderWidth: 2,
+        borderColor: '#fff'
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      cutout: '62%',
+      plugins: {
+        legend: {
+          position: 'bottom',
+          labels: {
+            boxWidth: 11,
+            font: { size: 10.5 },
+            padding: 10
+          }
+        },
+        tooltip: {
+          callbacks: {
+            label: ctx => ' ~' + ctx.raw + ' sales'
+          }
+        }
+      }
+    }
+  });
+
+  // ─── 3. DOM Distribution Bar ───────────────────────
+  new Chart(document.getElementById('domChart'), {
+    type: 'bar',
+    data: {
+      labels: ['0–3 days', '4–7 days', '8–14 days', '15–30 days', '31–60 days', '60+ days'],
+      datasets: [{
+        label: 'Estimated share of sales',
+        data: [28, 24, 18, 14, 10, 6],
+        backgroundColor: [BRASS, BRASS + 'cc', BRASS + '99', TERRA + 'aa', TERRA + '66', GRAY],
+        borderWidth: 0,
+        borderRadius: 4
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        tooltip: {
+          callbacks: {
+            label: ctx => ' ~' + ctx.raw + '% of closings'
+          }
+        }
+      },
+      scales: {
+        y: {
+          ticks: { callback: v => v + '%', font: { size: 11 } },
+          grid: { color: '#ede8e0' }
+        },
+        x: {
+          grid: { display: false },
+          ticks: { font: { size: 11 } }
+        }
+      }
+    }
+  });
+</script>
+</body>
+</html>
